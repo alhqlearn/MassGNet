@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "gcms-transformer: A Transformer for GC-EI-MS to SMILES structure elucidation"
+abstract: >-
+  A sequence-to-sequence Transformer that predicts molecular structures
+  (SMILES) from gas-chromatography electron-ionization mass spectra
+  (GC-EI-MS). Supports combined training on simulated and real-world
+  spectra with SMILES augmentation, greedy and beam-search decoding, and
+  top-k accuracy evaluation.
+type: software
+authors:
+  - family-names: "The gcms-transformer authors"
+version: 1.0.0
+license: MIT
+keywords:
+  - mass-spectrometry
+  - GC-MS
+  - electron-ionization
+  - transformer
+  - SMILES
+  - structure-elucidation
+  - deep-learning
+  - cheminformatics

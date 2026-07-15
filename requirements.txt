@@ -1,0 +1,27 @@
+# Core runtime dependencies for gcms-transformer.
+# Pinned to lower bounds known to work; newer versions are generally fine.
+
+# Deep learning
+torch>=2.1
+
+# Numerics & data handling
+numpy>=1.24
+pandas>=2.0
+
+# Cheminformatics (SMILES parsing, fingerprints, molecular descriptors)
+rdkit>=2023.3        # PyPI package name is "rdkit" (formerly "rdkit-pypi")
+
+# SMILES WordPiece tokenizer
+deepchem>=2.7
+
+# Excel report output (pandas .to_excel engine)
+openpyxl>=3.1
+
+# Progress bars (optional but recommended; code degrades gracefully if absent)
+tqdm>=4.65
+
+# Experiment tracking (optional; code runs without a tracking server)
+mlflow>=2.9
+
+# Config files with comments for the simulated-only workflow (run.py)
+hjson>=3.1

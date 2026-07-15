@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gcms-transformer"
+version = "1.0.0"
+description = "Transformer for predicting molecular structures (SMILES) from GC-EI-MS spectra"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+keywords = [
+    "mass-spectrometry",
+    "gc-ms",
+    "cheminformatics",
+    "transformer",
+    "smiles",
+    "deep-learning",
+    "structure-elucidation",
+]
+
+dependencies = [
+    "torch>=2.1",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "rdkit>=2023.3",
+    "deepchem>=2.7",
+    "openpyxl>=3.1",
+    "tqdm>=4.65",
+]
+
+[project.optional-dependencies]
+# Experiment tracking and comment-friendly config parsing. Neither is required
+# at runtime: the code detects their absence and degrades gracefully.
+tracking = ["mlflow>=2.9"]
+hjson = ["hjson>=3.1"]
+dev = [
+    "pytest>=7.4",
+    "mypy>=1.8",
+    "ruff>=0.3",
+]
+
+[project.scripts]
+# Console entry point for the primary (combined) workflow.
+gcms-train-combined = "gcms_transformer.cli:combined_main"
+gcms-run = "gcms_transformer.cli:simulated_main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+gcms_transformer = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.mypy]
+python_version = "3.9"
+warn_unused_ignores = true
+ignore_missing_imports = true
