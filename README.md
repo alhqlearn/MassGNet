@@ -156,10 +156,6 @@ gcms-train-combined --config configs/config_combined.json \
     --eval-beam --eval-test --beam-width 10 --beam-batch-size 256
 ```
 
-> The `scripts/` directory contains ready-to-submit SLURM batch scripts
-> (`slurm_train_combined.sh`, `slurm_beam_eval.sh`) that wrap exactly these
-> commands for a multi-GPU cluster.
-
 ---
 
 ## Command-line reference (combined workflow)
@@ -198,7 +194,6 @@ Training is driven by a JSON config; see
 | `sim_dataset` / `real_dataset` | Dataset identifiers (used for on-disk paths).     |
 | `sim_csv_path` / `real_csv_path` | Source CSV files.                               |
 | `d_model`, `dim_ff`, `n_heads` | Transformer width / FFN size / attention heads.   |
-| `n_encoder_layer` / `n_decoder_layer` | Layer counts (**see note below**).          |
 | `dropout`                    | Dropout probability.                                |
 | `use_peak_relationship_encoder` | Toggle the peak-relationship encoder.            |
 | `src_vocab_size`, `src_max_length`, `tgt_max_length` | Sequence limits.            |
@@ -218,17 +213,13 @@ Training is driven by a JSON config; see
 A few deliberate design details are worth calling out for reproducibility:
 
 - **Fixed stack depth.** The core model builds its encoder, decoder, and
-  peak-relationship stacks with a **fixed depth of 8 layers**, regardless of
-  the `n_encoder_layer` / `n_decoder_layer` values in the config. This
-  matches the architecture the released checkpoints were trained with; the
-  config keys are retained for documentation but do not change the built
-  network. If you retrain from scratch and want a different depth, change the
+  peak-relationship stacks with a **fixed depth of 8 layers**. If you retrain from scratch and want a different depth, change the
   `_FIXED_STACK_DEPTH` constant in `models/transformer.py`.
 - **Special tokens.** The decoder uses `[CLS]` (id `3`) as the start token
   and `[SEP]` (id `4`) as the end token, with `[PAD]` = `0`. These must stay
   consistent with `data/vocab.txt`.
 - **Vocabulary.** SMILES are tokenized with a WordPiece-style vocabulary
-  (`data/vocab.txt`) via a DeepChem tokenizer.
+  (`dataset/vocab.txt`) via a DeepChem tokenizer.
 - **Two workflows, two configs.** The *combined* workflow uses the keys shown
   above (`finetune_epochs`, `sim_*`/`real_*`, …). The *simulated-only*
   baseline (`gcms-run`) instead reads legacy keys such as `train_dataset`,
@@ -263,13 +254,8 @@ gcms-transformer/
 ├── train_combined.py           Launcher: combined workflow
 ├── configs/
 │   └── config_combined.json    Combined-training hyperparameters
-├── data/
+├── dataset/
 │   └── vocab.txt               SMILES tokenizer vocabulary
-├── scripts/
-│   ├── slurm_train_combined.sh SLURM: prepare + train
-│   └── slurm_beam_eval.sh      SLURM: beam-search evaluation
-├── docs/
-│   └── index.html              GitHub Pages project website
 └── src/gcms_transformer/
     ├── __init__.py             Public API (lazy-loaded)
     ├── config.py               Constants + config loading
@@ -282,28 +268,7 @@ gcms-transformer/
     └── utils/                  Performance (AMP) + memory helpers
 ```
 
----
 
-## Using the package as a library
-
-```python
-import gcms_transformer as gt
-
-# Load a config and prepare data
-params = gt.load_config("configs/config_combined.json")
-
-# Run the combined training workflow programmatically
-gt.train_combined(params)
-
-# Inference helpers, tokenizer, and the model class are all exported:
-tokenizer = gt.SmilesTokenizer("data/vocab.txt")
-model = gt.ImprovedTransformer(...)
-```
-
-The top-level package lazily exposes the full public API — see
-`src/gcms_transformer/__init__.py` for the complete list.
-
----
 
 ## Website
 
