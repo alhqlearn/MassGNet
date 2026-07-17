@@ -282,7 +282,7 @@ If you use this software in your research, please cite it (see
 ```bibtex
 @software{gcms_transformer,
   title  = {MAGNET: Mass-spectrum Annotation via Gated-intensity Networks, co-trained on real and simulated GC-MS},
-  author = {Ajnabiul Hoque1, Philipp M. Pflüger, Maik Niedziella1, Sam Mathew, Frank Glorius},
+  author = {Ajnabiul Hoque, Philipp M. Pflüger, Maik Niedziella1, Sam Mathew, Frank Glorius},
   year   = {2026},
   url    = {https://},
   version = {1.0.0}
