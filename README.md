@@ -119,6 +119,7 @@ installing:
 |-----------------|----------------------------|
 | Combined (main) | `python train_combined.py` |
 | Simulated-only  | `python run.py`            |
+| Top-k + rerank  | `python predict_topk_rerank.py` |
 
 ### 1. Prepare and split the data (run once)
 
@@ -154,6 +155,28 @@ SMILES augmentation (here `5×`) is applied to **real** samples only.
 python train_combined.py --config configs/config_combined.json \
     --eval-beam --eval-test --beam-width 10 --beam-batch-size 256
 ```
+### 4. Top-k sampling + reranking (structure elucidation)
+
+For de-novo prediction on unknowns, `gcms-predict-topk` draws many stochastic
+top-k samples per spectrum (in a single decoder pass), collapses them into
+unique candidate molecules, and reranks those candidates through three layers:
+sampling **frequency**, molecular-**formula** match, and molecular-**weight**
+proximity.
+
+```bash
+gcms-predict-topk --config configs/config_combined.json \
+    --input test.csv --output topk_out \
+    --num-samples 100 --sampling-top-k 10 --top-k 10 --temperature 1.0 \
+    --rerank-mode hierarchical
+```
+
+Three rerank modes are available: `frequency_only` (pure consensus, no ground
+truth used for ordering), `hierarchical` (formula → weight → frequency;
+default and strongest), and `freq_first` (frequency, then formula/weight as
+tie-breakers). It writes `predictions_long.csv` (one row per candidate),
+`topk_accuracy.csv` (per-k accuracy plus cumulative best-Tanimoto in top-k),
+and `overall_summary.csv`. Because sampling is stochastic, pass `--seed` for
+reproducible runs.
 
 ---
 
