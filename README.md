@@ -12,7 +12,7 @@ electron-ionization mass spectra.
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Code style: ruff](https://img.shields.io/badge/lint-ruff-orange.svg)](https://github.com/astral-sh/ruff)
 
-📖 **Project website:** https://YOUR-GITHUB-USERNAME.github.io/gcms-transformer/
+📖 **Project website:** https://
 
 </div>
 
@@ -116,15 +116,15 @@ The project ships **two console scripts** (after `pip install -e .`) and two
 equivalent top-level launchers you can run from a source checkout without
 installing:
 
-| Workflow        | Console script         | Source-checkout launcher   |
-|-----------------|------------------------|----------------------------|
-| Combined (main) | `gcms-train-combined`  | `python train_combined.py` |
-| Simulated-only  | `gcms-run`             | `python run.py`            |
+| Workflow        | Source-checkout launcher   |
+|-----------------|----------------------------|
+| Combined (main) | `python train_combined.py` |
+| Simulated-only  | `python run.py`            |
 
 ### 1. Prepare and split the data (run once)
 
 ```bash
-gcms-train-combined --config configs/config_combined.json \
+python train_combined.py --config configs/config_combined.json \
     --prepare-data-only --make-split
 ```
 
@@ -134,7 +134,7 @@ This ingests both CSVs into chunked pickle datasets, creates leak-checked
 ### 2. Train (simulated + real combined)
 
 ```bash
-gcms-train-combined --config configs/config_combined.json \
+python train_combined.py --config configs/config_combined.json \
     --train \
     --precision fp16 \
     --smiles-aug 5 \
@@ -152,7 +152,7 @@ SMILES augmentation (here `5×`) is applied to **real** samples only.
 ### 3. Beam-search evaluation of a trained model
 
 ```bash
-gcms-train-combined --config configs/config_combined.json \
+python train_combined.py --config configs/config_combined.json \
     --eval-beam --eval-test --beam-width 10 --beam-batch-size 256
 ```
 
@@ -272,18 +272,6 @@ gcms-transformer/
 
 ## Website
 
-A single-page project site is included at
-[`docs/index.html`](docs/index.html). To publish it with **GitHub Pages**:
-
-1. Push the repository to GitHub.
-2. Go to **Settings → Pages**.
-3. Under *Build and deployment*, set **Source = Deploy from a branch**,
-   **Branch = `main`**, **Folder = `/docs`**, then save.
-4. Your site goes live at
-   `https://YOUR-GITHUB-USERNAME.github.io/gcms-transformer/`.
-
-Remember to replace `YOUR-GITHUB-USERNAME` in this README and in
-`docs/index.html` with your actual GitHub handle.
 
 ---
 
@@ -294,10 +282,10 @@ If you use this software in your research, please cite it (see
 
 ```bibtex
 @software{gcms_transformer,
-  title  = {gcms-transformer: A Transformer for GC-EI-MS to SMILES structure elucidation},
-  author = {The gcms-transformer authors},
+  title  = {MAGNET: Mass-spectrum Annotation via Gated-intensity Networks, co-trained on real and simulated GC-MS},
+  author = {Ajnabiul Hoque1, Philipp M. Pflüger, Maik Niedziella1, Sam Mathew, Frank Glorius},
   year   = {2026},
-  url    = {https://github.com/YOUR-GITHUB-USERNAME/gcms-transformer},
+  url    = {https://},
   version = {1.0.0}
 }
 ```
