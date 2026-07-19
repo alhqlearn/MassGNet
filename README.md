@@ -296,8 +296,7 @@ gcms-transformer/
 
 ## Citation
 
-If you use this software in your research, please cite it (see
-[`CITATION.cff`](CITATION.cff)):
+If you use this software in your research, please cite it:
 
 ```bibtex
 @software{gcms_transformer,
