@@ -154,14 +154,14 @@ python train_combined.py --config configs/config_combined.json \
 ```
 ### 4. Top-k sampling + reranking (structure elucidation)
 
-For de-novo prediction on unknowns, `gcms-predict-topk` draws many stochastic
+For de-novo prediction on unknowns, `python predict_topk_rerank.py` draws many stochastic
 top-k samples per spectrum (in a single decoder pass), collapses them into
 unique candidate molecules, and reranks those candidates through three layers:
 sampling **frequency**, molecular-**formula** match, and molecular-**weight**
-proximity.
+proximity. In order to run this code, just keep your test.csv file ready.
 
 ```bash
-gcms-predict-topk --config configs/config_combined.json \
+python predict_topk_rerank.py --config configs/config_combined.json \
     --input test.csv --output topk_out \
     --num-samples 100 --sampling-top-k 10 --top-k 10 --temperature 1.0 \
     --rerank-mode hierarchical
