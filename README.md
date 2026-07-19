@@ -65,8 +65,6 @@ cd gcms-transformer
 # Editable install (recommended for development)
 pip install -e .
 
-# ...or with the optional extras
-pip install -e ".[tracking,hjson,dev]"
 ```
 
 Core dependencies (installed automatically): `torch`, `numpy`, `pandas`,
@@ -76,7 +74,6 @@ Core dependencies (installed automatically): `torch`, `numpy`, `pandas`,
 |------------|-------------|-------------------------------------------|
 | `tracking` | `mlflow`    | Experiment tracking of metrics/params     |
 | `hjson`    | `hjson`     | Human-friendly (commented) config parsing |
-| `dev`      | ruff, mypy… | Linting, type-checking, tests             |
 
 > RDKit and DeepChem are easiest to install via `conda`/`mamba` if `pip`
 > gives you trouble on your platform.
