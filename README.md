@@ -60,10 +60,10 @@ training.
 
 ```bash
 git clone https://github.com/YOUR-GITHUB-USERNAME/gcms-transformer.git
-cd gcms-transformer
 
-# Editable install (recommended for development)
-pip install -e .
+uv venv ~/spp_ahq                       # named to match the SLURM scripts
+source ~/spp_ahq/bin/activate
+uv pip install -r requirements.txt
 
 ```
 
