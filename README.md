@@ -300,8 +300,9 @@ If you use this software in your research, please cite it:
 
 ```bibtex
 @software{gcms_transformer,
-  title  = {MAGNET: Mass-spectrum Annotation via Gated-intensity Networks, co-trained on real and simulated GC-MS},
+  title  = {Gated-Intensity Networks with Co-Training on Real and Simulated Data for De Novo Molecular Structure Elucidation from GC-MS},
   author = {Ajnabiul Hoque, Philipp M. Pflüger, Maik Niedziella, Sam Mathew, Frank Glorius},
+  journal = {Chem},
   year   = {2026},
   url    = {https://},
   version = {1.0.0}
